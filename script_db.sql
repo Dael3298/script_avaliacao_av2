@@ -358,6 +358,20 @@ SELECT * FROM solicitacao_reembolso;
 -- 10. Testar tabela historico_status_reembolso
 SELECT * FROM historico_status_reembolso;
 
+--Questão 1 
+--Liste o nome, a categoria e a avaliação média de todos os estabelecimentos da faixa
+--de preço "ECONOMICO"; que possuem avaliação média maior que 4.50, ordenando o resultado
+--da maior para a menor avaliação média.
+
+SELECT 
+    nome,
+    categoria,
+    avaliacao_media
+FROM estabelecimento
+WHERE faixa_preco = 'ECONOMICO'
+  AND avaliacao_media > 4.50
+ORDER BY avaliacao_media DESC;
+
 -- Questao Numero 3
 -- Consulte o título da viagem, a cidade de destino, o país de destino e o nome do
 -- viajante para todas as viagens que estão ativas (ativa = TRUE) com destino fora do 'Brasil',
