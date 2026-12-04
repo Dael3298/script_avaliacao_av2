@@ -363,35 +363,29 @@ SELECT * FROM historico_status_reembolso;
 -- viajante para todas as viagens que estão ativas (ativa = TRUE) com destino fora do 'Brasil',
 -- ordenadas pelo título da viagem em ordem alfabética.
 
-SELECT 
-    v.titulo_viagem,
-    v.destino_cidade,
-    v.destino_pais,
-    u.nome AS nome_viajante
-FROM 
-    viagem v
-INNER JOIN 
-    usuario u ON v.fk_usuario = u.id_usuario
-WHERE 
-    v.ativa = TRUE 
-    AND v.destino_pais <> 'Brasil'
-ORDER BY 
-    v.titulo_viagem ASC;
-
+SELECT  
+    viagem.titulo_viagem,
+    viagem.destino_cidade,
+    viagem.destino_pais,
+    u.nome
+FROM usuario u
+INNER JOIN viagem
+    ON viagem.fk_usuario = u.id_usuario
+WHERE viagem.ativa = TRUE
+ORDER BY u.nome ASC;
 
 -- Questão 4 Liste o nome do usuário, o nome do estabelecimento favorito e a categoria do
 -- estabelecimento para todos os favoritos cadastrados pelos usuários 'Beatriz Lima' ou 'Daniel
 -- Oliveira', ordenados pelo nome do usuário em ordem alfabética (e pelo nome do
 -- estabelecimento em ordem alfabética em caso de empate).
 
-SELECT
-    u.nome
-    ef.nome
+SELECT 
+    u.nome AS nome_usuario,
+    e.nome AS nome_estabelecimento,
     e.categoria
+FROM estabelecimento_favorito ef
+JOIN usuario u ON ef.fk_usuario = u.id_usuario
+JOIN estabelecimento e ON ef.fk_estabelecimento = e.id_estabelecimento
+WHERE u.nome IN ('Beatriz Lima', 'Daniel Oliveira')
+ORDER BY u.nome ASC, e.nome ASC;
 
-FROM usuario u
-INNER JOIN estabelecimento_favorito ef
-    ON ef.fk_estabelecimento = e.id_estabelecimento
-INNER JOIN estabelecimento e
-
-ORDER
