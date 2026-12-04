@@ -431,3 +431,18 @@ JOIN usuario u ON ae.fk_usuario = u.id_usuario
 JOIN viagem v ON ae.fk_viagem = v.id_viagem
 WHERE ae.nota = 4
 ORDER BY e.nome ASC;
+
+--Questão 6 Mostre os 4 primeiros itens de checklist de bagagem que já foram marcados como
+--checados, exibindo o título da viagem, o nome do viajante e o nome do item, ordenados pelo
+--nome do item em ordem alfabética.
+
+SELECT 
+    v.titulo_viagem,
+    u.nome AS nome_viajante,
+    cb.nome_item
+FROM checklist_bagagem cb
+JOIN viagem v ON cb.fk_viagem = v.id_viagem
+JOIN usuario u ON v.fk_usuario = u.id_usuario
+WHERE cb.item_checado = TRUE
+ORDER BY cb.nome_item ASC
+LIMIT 4;
