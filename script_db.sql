@@ -416,3 +416,18 @@ JOIN estabelecimento e ON ef.fk_estabelecimento = e.id_estabelecimento
 WHERE u.nome IN ('Beatriz Lima', 'Daniel Oliveira')
 ORDER BY u.nome ASC, e.nome ASC;
 
+--Questão 5 Exiba o nome do estabelecimento, o nome do usuário avaliador, o título da viagem
+--e a nota atribuída para todas as avaliações com nota igual a 4, ordenadas pelo nome do
+--estabelecimento em ordem alfabética.
+
+SELECT 
+    e.nome AS nome_estabelecimento,
+    u.nome AS nome_avaliador,
+    v.titulo_viagem,
+    ae.nota
+FROM avaliacao_estabelecimento ae
+JOIN estabelecimento e ON ae.fk_estabelecimento = e.id_estabelecimento
+JOIN usuario u ON ae.fk_usuario = u.id_usuario
+JOIN viagem v ON ae.fk_viagem = v.id_viagem
+WHERE ae.nota = 4
+ORDER BY e.nome ASC;
