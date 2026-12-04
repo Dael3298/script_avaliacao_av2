@@ -372,6 +372,19 @@ WHERE faixa_preco = 'ECONOMICO'
   AND avaliacao_media > 4.50
 ORDER BY avaliacao_media DESC;
 
+--Questão 2 
+--Exiba o nome e o e-mail dos 4 primeiros usuários cadastrados com o perfil
+--"VIAJANTE" e maiores de idade, ordenados em ordem alfabética pelo nome.
+
+SELECT 
+    nome,
+    email
+FROM usuario
+WHERE tipo_perfil = 'VIAJANTE'
+  AND eh_maior_idade = TRUE
+ORDER BY nome ASC
+LIMIT 4;
+
 -- Questao Numero 3
 -- Consulte o título da viagem, a cidade de destino, o país de destino e o nome do
 -- viajante para todas as viagens que estão ativas (ativa = TRUE) com destino fora do 'Brasil',
